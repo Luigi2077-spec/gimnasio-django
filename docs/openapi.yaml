@@ -130,6 +130,16 @@ components:
           - type: array
             items:
               type: string
+      example:
+        precio:
+          - El precio no puede ser negativo.
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      example:
+        error: El recurso solicitado no existe.
 security:
   - bearerAuth: []
 paths:
