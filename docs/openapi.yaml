@@ -8,7 +8,7 @@ info:
     El flujo de autenticación descrito corresponde al contrato acordado
     para integración con gimnasio_project/auth_views.py.
 servers:
-  - url: http://localhost:8000
+  - url: http://127.0.0.1:8000
     description: Entorno local
 tags:
   - name: Autenticación
