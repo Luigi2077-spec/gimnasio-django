@@ -1,6 +1,7 @@
 from django.shortcuts import render
-from django.contrib.auth.decorators import login_required
+from .decorators import valid_session_required
 
-@login_required
+
+@valid_session_required
 def inicio(request):
     return render(request, 'gimnasio/inicio.html')
