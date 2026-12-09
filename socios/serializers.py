@@ -6,12 +6,24 @@ from .forms import validar_rut, validar_telefono
 
 
 class SocioSerializer(serializers.ModelSerializer):
+    # La unicidad se comprueba después de normalizar el RUT para evitar
+    # duplicados con formatos distintos (por ejemplo, con puntos).
+    rut = serializers.CharField(validators=[])
 
     def validate_rut(self, value):
         try:
-            return validar_rut(value)
+            rut_normalizado = validar_rut(value)
         except forms.ValidationError as error:
             raise serializers.ValidationError(error.messages)
+
+        socios_existentes = Socio.objects.filter(rut=rut_normalizado)
+        if self.instance is not None:
+            socios_existentes = socios_existentes.exclude(pk=self.instance.pk)
+        if socios_existentes.exists():
+            raise serializers.ValidationError(
+                'Ya existe un socio registrado con este RUT.'
+            )
+        return rut_normalizado
 
     def validate_telefono(self, value):
         try:
