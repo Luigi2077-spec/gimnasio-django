@@ -1,0 +1,376 @@
+openapi: 3.0.3
+info:
+  title: API Gimnasio
+  version: 1.0.0
+  description: |
+    API REST para administrar planes y socios.
+    Los endpoints CRUD requieren un access token JWT Bearer.
+    El flujo de autenticación descrito corresponde al contrato acordado
+    para integración con gimnasio_project/auth_views.py.
+servers:
+  - url: http://localhost:8000
+    description: Entorno local
+tags:
+  - name: Autenticación
+  - name: Planes
+  - name: Socios
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    TokenRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          example: admin
+        password:
+          type: string
+          format: password
+          example: CambiarEstaClave123!
+    TokenResponse:
+      type: object
+      required: [access, refresh]
+      properties:
+        access:
+          type: string
+          description: JWT de acceso para solicitudes CRUD.
+        refresh:
+          type: string
+          description: JWT utilizado para renovar el access y cerrar sesión.
+    RefreshRequest:
+      type: object
+      required: [refresh]
+      properties:
+        refresh:
+          type: string
+    AccessResponse:
+      type: object
+      required: [access]
+      properties:
+        access:
+          type: string
+    MessageResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+    Plan:
+      type: object
+      required: [nombre, precio, duracion_dias]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 100
+          example: Plan Mensual
+        descripcion:
+          type: string
+          example: Acceso al gimnasio por 30 días
+        precio:
+          type: string
+          example: "20000.00"
+        duracion_dias:
+          type: integer
+          minimum: 1
+          example: 30
+        activo:
+          type: boolean
+          default: true
+    Socio:
+      type: object
+      required: [nombre, apellido, rut, correo, telefono]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 100
+          example: Ana
+        apellido:
+          type: string
+          maxLength: 100
+          example: Pérez
+        rut:
+          type: string
+          maxLength: 12
+          example: 11111111-1
+          description: RUT chileno validado y normalizado.
+        correo:
+          type: string
+          format: email
+          example: ana@example.com
+        telefono:
+          type: string
+          example: "+56912345678"
+          description: Debe comenzar con +569 y contener ocho dígitos adicionales.
+        fecha_inscripcion:
+          type: string
+          format: date
+          readOnly: true
+        activo:
+          type: boolean
+          default: true
+        plan:
+          type: integer
+          nullable: true
+          description: ID de un plan activo; puede ser null.
+    ValidationError:
+      type: object
+      additionalProperties:
+        oneOf:
+          - type: string
+          - type: array
+            items:
+              type: string
+      example:
+        precio:
+          - El precio no puede ser negativo.
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      example:
+        error: El recurso solicitado no existe.
+security:
+  - bearerAuth: []
+paths:
+  /api/token/:
+    post:
+      tags: [Autenticación]
+      summary: Obtener tokens JWT
+      description: Endpoint público. Recibe credenciales y devuelve access y refresh.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+      responses:
+        '200':
+          description: Autenticación exitosa.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '400':
+          description: Faltan campos requeridos.
+        '401':
+          description: Credenciales inválidas.
+  /api/token/refresh/:
+    post:
+      tags: [Autenticación]
+      summary: Renovar access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: Access renovado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessResponse'
+        '400':
+          description: Refresh ausente, inválido o expirado.
+  /api/logout/:
+    post:
+      tags: [Autenticación]
+      summary: Revocar refresh token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+      responses:
+        '200':
+          description: Sesión/token revocado.
+        '400':
+          description: Refresh ausente o inválido.
+  /planes/api/planes/:
+    get:
+      tags: [Planes]
+      summary: Listar planes
+      responses:
+        '200':
+          description: Lista de planes.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Plan'
+        '401':
+          description: No autenticado.
+    post:
+      tags: [Planes]
+      summary: Crear plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Plan'
+      responses:
+        '201':
+          description: Plan creado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '400':
+          description: Datos inválidos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '401':
+          description: No autenticado.
+  /planes/api/planes/{id}/:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Planes]
+      summary: Obtener plan
+      responses:
+        '200':
+          description: Plan encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '404':
+          description: Plan inexistente.
+    put:
+      tags: [Planes]
+      summary: Reemplazar datos de un plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Plan'
+      responses:
+        '200':
+          description: Plan actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+        '400':
+          description: Datos inválidos.
+        '404':
+          description: Plan inexistente.
+    delete:
+      tags: [Planes]
+      summary: Eliminar plan
+      responses:
+        '204':
+          description: Plan eliminado.
+        '404':
+          description: Plan inexistente.
+  /socios/api/socios/:
+    get:
+      tags: [Socios]
+      summary: Listar socios
+      responses:
+        '200':
+          description: Lista de socios.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Socio'
+        '401':
+          description: No autenticado.
+    post:
+      tags: [Socios]
+      summary: Registrar socio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Socio'
+      responses:
+        '201':
+          description: Socio creado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Socio'
+        '400':
+          description: RUT, teléfono, correo, plan u otro campo inválido.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '401':
+          description: No autenticado.
+  /socios/api/socios/{id}/:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [Socios]
+      summary: Obtener socio
+      responses:
+        '200':
+          description: Socio encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Socio'
+        '404':
+          description: Socio inexistente.
+    put:
+      tags: [Socios]
+      summary: Reemplazar datos de un socio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Socio'
+      responses:
+        '200':
+          description: Socio actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Socio'
+        '400':
+          description: Datos inválidos.
+        '404':
+          description: Socio inexistente.
+    delete:
+      tags: [Socios]
+      summary: Eliminar socio
+      responses:
+        '204':
+          description: Socio eliminado.
+        '404':
+          description: Socio inexistente.
