@@ -53,14 +53,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/token/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "token"
-              ]
+              "raw": "{{baseUrl}}/api/token/"
             },
             "body": {
               "mode": "raw",
@@ -102,15 +95,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/token/refresh/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "token",
-                "refresh"
-              ]
+              "raw": "{{baseUrl}}/api/token/refresh/"
             },
             "body": {
               "mode": "raw",
@@ -151,14 +136,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/logout/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "logout"
-              ]
+              "raw": "{{baseUrl}}/api/logout/"
             },
             "body": {
               "mode": "raw",
@@ -202,15 +180,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/planes/api/planes/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "planes",
-                "api",
-                "planes"
-              ]
+              "raw": "{{baseUrl}}/planes/api/planes/"
             }
           }
         },
@@ -233,15 +203,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/planes/api/planes/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "planes",
-                "api",
-                "planes"
-              ]
+              "raw": "{{baseUrl}}/planes/api/planes/"
             },
             "body": {
               "mode": "raw",
@@ -282,16 +244,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/planes/api/planes/{{planId}}/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "planes",
-                "api",
-                "planes",
-                "{{planId}}"
-              ]
+              "raw": "{{baseUrl}}/planes/api/planes/{{planId}}/"
             }
           }
         },
@@ -314,16 +267,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/planes/api/planes/{{planId}}/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "planes",
-                "api",
-                "planes",
-                "{{planId}}"
-              ]
+              "raw": "{{baseUrl}}/planes/api/planes/{{planId}}/"
             },
             "body": {
               "mode": "raw",
@@ -351,16 +295,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/planes/api/planes/{{planId}}/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "planes",
-                "api",
-                "planes",
-                "{{planId}}"
-              ]
+              "raw": "{{baseUrl}}/planes/api/planes/{{planId}}/"
             }
           }
         }
@@ -384,15 +319,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/socios/api/socios/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "socios",
-                "api",
-                "socios"
-              ]
+              "raw": "{{baseUrl}}/socios/api/socios/"
             }
           }
         },
@@ -415,15 +342,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/socios/api/socios/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "socios",
-                "api",
-                "socios"
-              ]
+              "raw": "{{baseUrl}}/socios/api/socios/"
             },
             "body": {
               "mode": "raw",
@@ -464,16 +383,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/socios/api/socios/{{socioId}}/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "socios",
-                "api",
-                "socios",
-                "{{socioId}}"
-              ]
+              "raw": "{{baseUrl}}/socios/api/socios/{{socioId}}/"
             }
           }
         },
@@ -496,16 +406,7 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/socios/api/socios/{{socioId}}/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "socios",
-                "api",
-                "socios",
-                "{{socioId}}"
-              ]
+              "raw": "{{baseUrl}}/socios/api/socios/{{socioId}}/"
             },
             "body": {
               "mode": "raw",
@@ -533,18 +434,141 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/socios/api/socios/{{socioId}}/",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "socios",
-                "api",
-                "socios",
-                "{{socioId}}"
-              ]
+              "raw": "{{baseUrl}}/socios/api/socios/{{socioId}}/"
             }
           }
+        }
+      ]
+    },
+    {
+      "name": "Ejemplos de errores",
+      "item": [
+        {
+          "name": "Crear plan con precio negativo (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/planes/api/planes/"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Plan inválido\",\n  \"precio\": \"-100.00\",\n  \"duracion_dias\": 30,\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Incluye error de precio',()=>pm.expect(pm.response.json()).to.have.property('precio'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear socio con RUT inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/socios/api/socios/"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Socio\",\n  \"apellido\": \"Inválido\",\n  \"rut\": \"12345678-0\",\n  \"correo\": \"socio@example.com\",\n  \"telefono\": \"+56912345678\",\n  \"plan\": null,\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Incluye error de RUT',()=>pm.expect(pm.response.json()).to.have.property('rut'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar plan inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/planes/api/planes/999999/"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar socios sin token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/socios/api/socios/"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
         }
       ]
     }
