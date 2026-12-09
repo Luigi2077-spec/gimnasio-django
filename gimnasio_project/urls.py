@@ -6,6 +6,7 @@ from .auth_views import (
     ApiTokenRefreshSerializer,
     api_logout,
 )
+from .docs_views import openapi_schema, swagger_ui
 from django.contrib.auth import views as auth_views
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
@@ -35,4 +36,6 @@ urlpatterns = [
     path('api/token/', ApiTokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', ApiTokenRefreshView.as_view(), name='token_refresh'),
     path('api/logout/', api_logout, name='api_logout'),
+    path('api/docs/', swagger_ui, name='api_docs'),
+    path('api/schema/', openapi_schema, name='api_schema'),
 ]

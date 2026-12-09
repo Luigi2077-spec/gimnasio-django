@@ -60,6 +60,16 @@ class PruebasLoginWeb(TestCase):
 
         self.assertEqual(inicio.__name__, "inicio")
 
+    def test_swagger_ui_y_esquema_openapi_son_publicos(self):
+        respuesta_docs = self.client.get("/api/docs/")
+        respuesta_schema = self.client.get("/api/schema/")
+
+        self.assertEqual(respuesta_docs.status_code, 200)
+        self.assertContains(respuesta_docs, "swagger-ui-bundle.js")
+        self.assertEqual(respuesta_schema.status_code, 200)
+        self.assertEqual(respuesta_schema["Content-Type"], "application/yaml")
+        self.assertTrue(respuesta_schema.content.startswith(b"openapi: 3.0.3"))
+
 
 class PruebasAutenticacionApi(TestCase):
     def setUp(self):

@@ -6,6 +6,10 @@
 - `Gimnasio-Django.postman_collection.json`: colección Postman 2.1 lista para importar.
 - `INTEGRACION_AUTENTICACION.md`: diferencias detectadas y coordinación necesaria con Luis.
 
+## Swagger UI
+
+Con el servidor Django en ejecución, abre `http://localhost:8000/api/docs/` para explorar y probar la API desde Swagger UI. La interfaz carga el contrato OpenAPI publicado en `http://localhost:8000/api/schema/`.
+
 ## Importar en Postman
 
 1. Importa `Gimnasio-Django.postman_collection.json`.
