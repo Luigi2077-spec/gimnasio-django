@@ -89,7 +89,7 @@ class PruebasApiSocios(TestCase):
     def test_rechaza_rut_duplicado(self):
         respuesta = self.api.post(
             self.url_lista,
-            self.datos_socio(rut='11111111-1'),
+            self.datos_socio(rut='11.111.111-1'),
             format='json',
         )
         self.assertEqual(respuesta.status_code, 400)
