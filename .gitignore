@@ -1,5 +1,7 @@
-# Entorno virtual de Python
+
+# Entornos virtuales de Python
 venv/
+.venv/
 
 # Archivos temporales de Python
 __pycache__/
